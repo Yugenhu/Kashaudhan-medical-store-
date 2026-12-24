@@ -72,3 +72,66 @@ footer{background:#e6dfee;color:var(--ink);padding-top:46px}.foot-content p{colo
 @media(max-width:900px){.hero{grid-template-columns:1fr;gap:14px}.hero-copy{padding:20px 0 10px}.hero-copy h1{max-width:14ch}.hero-visual{min-height:340px}.home-grid{grid-template-columns:1fr 1fr}.home-grid .card:first-child{grid-column:1/-1;min-height:180px}.details-grid .card{grid-template-columns:40px minmax(0,1fr) minmax(0,1.2fr)}#stock-grid .card{grid-template-columns:1fr 1fr;gap:12px}}
 @media(max-width:600px){header{min-height:74px;gap:8px}.brand{font-size:20px}.hero{margin-top:16px}.hero-copy h1{font-size:clamp(44px,12vw,63px)}.hero-copy p{font-size:16px}.hero-visual{min-height:285px;border-radius:20px}.hero-caption{margin-top:22px}.actions .button{flex:1 1 180px}.home-grid{grid-template-columns:1fr}.home-grid .card{min-height:0}.home-grid .card:first-child{min-height:0}.home-grid .card a{margin-top:14px;padding-top:0}.details-grid .card{grid-template-columns:40px 1fr;gap:8px 14px}.details-grid .card h2{grid-column:2;grid-row:auto;margin-top:8px}.details-grid .card p,.details-grid .card a{grid-column:2}.filters{padding:14px;gap:10px}.filters label:first-child{grid-column:1/-1}#stock-grid .card{grid-template-columns:minmax(0,1fr)}.profile .avatar{width:76px;height:76px}.profile dl{gap:8px 12px}}
 @media(prefers-reduced-motion:reduce){.enhanced .reveal{opacity:1;transform:none}.heading-enter{animation:none!important}}
+
+/* Approved clinical pastel palette — Doctify-inspired colors, original store layout. */
+:root {
+  --ink:#252820; --green:#6252B5; --purple:#6252B5; --lime:#6252B5;
+  --bg:#F8F8F6; --muted:#5F6068; --line:#E5E2E8;
+  --lavender:#D3C7EF; --mint:#EEEBF7; --butter:#F8EFB2; --white:#FFFFFF;
+  --pastel-gradient:linear-gradient(145deg,#D3C7EF 0%,#F5F0E8 54%,#F8EFB2 100%);
+}
+body{background:var(--bg)}
+.top{background:#F1EDF8;color:#403856}
+header{background:var(--white)}
+.brand{color:var(--purple);font-weight:700;letter-spacing:-.035em;gap:11px}
+.brand-sub{font-size:10px;letter-spacing:.125em;color:var(--purple)}
+.mark,footer .mark{background:var(--purple);color:#fff;transition:transform .35s var(--ease),background .25s}
+.brand:hover .mark{transform:rotate(12deg);background:#51419D}
+.brand>span:last-child{transition:color .25s}
+.brand:hover>span:last-child{color:#51419D}
+header .brand{animation:brand-in .65s var(--ease) both}
+@keyframes brand-in{from{opacity:.3;transform:translateX(-9px)}to{opacity:1;transform:translateX(0)}}
+nav a[aria-current]{color:var(--purple)}
+.admin,.admin[aria-current]{background:#252820;color:#fff;border-color:#252820}
+.admin:hover{background:#393B38;color:#fff;border-color:#393B38}
+.hero{gap:clamp(12px,1.8vw,24px);align-items:stretch}
+.hero-copy{background:var(--pastel-gradient);border-radius:26px;padding:clamp(28px,4vw,62px);overflow:hidden}
+.hero-copy .eyebrow{font-size:clamp(11px,1.1vw,15px);letter-spacing:.085em;color:#51419D;line-height:1.5}
+.hero-copy h1{font-weight:700;letter-spacing:-.055em;font-size:clamp(42px,5.3vw,78px)}
+.hero-copy p{color:#51515A}
+.hero-visual{background:#EEEAF6;border-radius:26px}
+.hero-visual canvas{filter:saturate(.83);opacity:.95}
+.hero-caption{color:#46454D}
+.dot{background:var(--purple);animation:clinic-pulse 2.8s infinite}
+@keyframes clinic-pulse{0%{box-shadow:0 0 0 0 #6252b54d}75%,100%{box-shadow:0 0 0 9px #6252b500}}
+.button,button{background:var(--purple);color:white;border-color:var(--purple);transition:transform .25s var(--ease),background .25s,box-shadow .25s}
+.button:hover,button:hover{background:#51419D;border-color:#51419D;transform:translateY(-2px);box-shadow:0 6px 14px #6252b526}
+.secondary,.outline{background:#252820;border-color:#252820;color:#fff}
+.secondary:hover,.outline:hover{background:#393B38;border-color:#393B38;color:#fff}
+.eyebrow{color:var(--purple)}
+.inner-hero{background:linear-gradient(125deg,#F1EDF8 0%,#F8F8F6 65%,#F7F3E4 100%)}
+.card,.login-card{border-color:var(--line);background:#fff;border-radius:22px;box-shadow:0 4px 15px #25282005;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .25s}
+.home-grid .card:first-child{background:#FFFFFF;border:1px solid var(--line)}
+.home-grid .card:nth-child(2){background:#EEEBF7;border:1px solid #E6E1F1}
+.home-grid .card:nth-child(3){background:#F7F3E4;border:1px solid #EEE8D6}
+.med-icon,.login-symbol,.avatar,.home-grid .med-icon{background:#F0ECFA;color:var(--purple);transition:transform .35s var(--ease),background .25s}
+.card:hover .med-icon{transform:translateY(-3px) rotate(-5deg);background:#E5DDF5}
+.card a,.notice a{color:var(--purple)}
+.notice{background:#F7F3E4;border-left-color:#A79BCA}
+.filters{background:#F1EDF8}
+.filters input,.filters select,input,select{background:#fff;border-color:#DAD6E4}
+.stock-badge{background:#F0ECFA;color:#51419D}
+footer{background:#F1EDF8;color:var(--ink)}
+.foot-bottom{border-color:#E0DCE9}
+#consent{background:#FFF;border-color:var(--line)}
+.login-status,.portal-grid .card{background:#EEEBF7}
+.heading-enter{animation:clinical-heading .85s var(--ease) both}
+@keyframes clinical-heading{from{opacity:.1;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.enhanced .reveal{transition:opacity .7s var(--ease),transform .7s var(--ease),box-shadow .35s,border-color .25s;transform:translateY(22px)}
+.enhanced .reveal.shown{transform:none;opacity:1}
+.home-grid .reveal:nth-child(2){transition-delay:.09s}
+.home-grid .reveal:nth-child(3){transition-delay:.18s}
+@media(hover:hover){.home-grid .card:hover,.home-grid .card.shown:hover,.login-card:hover{transform:translateY(-5px);box-shadow:0 18px 35px #3f365d13;border-color:#CFC4E7;transition-delay:0s}}
+@media(max-width:900px){.hero-copy{padding:clamp(24px,5vw,40px)}}
+@media(max-width:600px){header .brand{gap:9px}.brand{font-size:20px}.brand-sub{font-size:9px}.hero-copy{border-radius:20px;padding:26px 21px}.hero-copy h1{font-size:clamp(37px,10.6vw,60px)}.hero-visual{border-radius:20px}.hero-copy .eyebrow{font-size:11px}}
+@media(prefers-reduced-motion:reduce){header .brand,.dot,.heading-enter{animation:none!important}.enhanced .reveal,.enhanced .reveal.shown{opacity:1;transform:none;transition:none!important}.card:hover,.brand:hover .mark{transform:none}}
