@@ -12,13 +12,15 @@ profile(){const r=this.sql.exec("SELECT data FROM profile WHERE id=1").toArray()
 limited(key,max,now){const r=this.sql.exec("SELECT count,expires FROM attempts WHERE key=?",key).toArray()[0];if(r&&r.expires>now&&r.count>=max)return true;if(!r||r.expires<=now)this.sql.exec("INSERT OR REPLACE INTO attempts VALUES (?,1,?)",key,now+900000);else this.sql.exec("UPDATE attempts SET count=count+1 WHERE key=?",key);return false}
 async fetch(req){const path=new URL(req.url).pathname,m=req.method,now=Date.now(),pin=this.env.OWNER_PIN,secret=this.env.SESSION_SECRET;
 if(path==="/api/pharmacist"&&m==="GET")return json({profile:this.profile()});
+if(path==="/api/owner/health"&&m==="GET")return json({ready:/^[0-9]{6}$/.test(pin||"")&&typeof secret==="string"&&secret.length>=32});
 if(!/^[0-9]{6}$/.test(pin||"")||typeof secret!=="string"||secret.length<32)return json({error:"Owner access is not configured."},503);
 if(m==="POST"&&req.headers.get("origin")!==new URL(req.url).origin)return json({error:"Invalid origin."},403);
 if(path==="/api/owner/login"&&m==="POST"){let b;try{b=await body(req)}catch{return json({error:"Invalid request."},400)}const p=b?.passcode;if(typeof p!=="string"||!/^[0-9]{6}$/.test(p))return json({error:"Enter six digits."},400);
 const ip="ip:"+await digest(secret+":"+(req.headers.get("CF-Connecting-IP")||"unknown"));
 this.sql.exec("DELETE FROM attempts WHERE expires<=?",now);this.sql.exec("DELETE FROM sessions WHERE expires<=?",now);
-if(this.limited("global",20,now)||this.limited(ip,5,now))return json({error:"Too many attempts. Try again in 15 minutes."},429,{"retry-after":"900"});
-if(!equal(p,pin))return json({error:"Incorrect passcode."},401);
+const blocked=(key,max)=>{const r=this.sql.exec("SELECT count,expires FROM attempts WHERE key=?",key).toArray()[0];return !!(r&&r.expires>now&&r.count>=max)};
+if(blocked("global",35)||blocked(ip,5))return json({error:"Too many attempts. Try again in 15 minutes."},429,{"retry-after":"900"});
+if(!equal(p,pin)){this.limited("global",35,now);this.limited(ip,5,now);return json({error:"Incorrect passcode."},401)}
 const t=hex(crypto.getRandomValues(new Uint8Array(32))),k=await digest(secret+":"+pin+":"+t);this.sql.exec("DELETE FROM sessions");this.sql.exec("INSERT INTO sessions VALUES (?,?)",k,now+7200000);return json({profile:this.profile()},200,{"set-cookie":cookie(t,7200)})}
 const t=token(req);if(!t)return json({error:"Sign in first."},401);const k=await digest(secret+":"+pin+":"+t);const valid=()=>{const r=this.sql.exec("SELECT expires FROM sessions WHERE key=?",k).toArray()[0];return r&&r.expires>Date.now()};if(!valid())return json({error:"Session expired."},401);
 if(path==="/api/owner/session"&&m==="GET")return json({profile:this.profile()});

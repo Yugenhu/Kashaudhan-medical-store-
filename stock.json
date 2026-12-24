@@ -1,1 +1,92 @@
-[]
+[
+  {
+    "name": "Paracetamol 500 mg",
+    "category": "Tablet",
+    "brand": "",
+    "status": "To verify",
+    "mrp": null,
+    "updated": null,
+    "sample": true
+  },
+  {
+    "name": "Cetirizine 10 mg",
+    "category": "Tablet",
+    "brand": "",
+    "status": "To verify",
+    "mrp": null,
+    "updated": null,
+    "sample": true
+  },
+  {
+    "name": "ORS sachet",
+    "category": "Powder",
+    "brand": "",
+    "status": "To verify",
+    "mrp": null,
+    "updated": null,
+    "sample": true
+  },
+  {
+    "name": "Zinc 20 mg tablets",
+    "category": "Tablet",
+    "brand": "",
+    "status": "To verify",
+    "mrp": null,
+    "updated": null,
+    "sample": true
+  },
+  {
+    "name": "Povidone-iodine solution",
+    "category": "Antiseptic",
+    "brand": "",
+    "status": "To verify",
+    "mrp": null,
+    "updated": null,
+    "sample": true
+  },
+  {
+    "name": "Normal saline 0.9%",
+    "category": "Solution",
+    "brand": "",
+    "status": "To verify",
+    "mrp": null,
+    "updated": null,
+    "sample": true
+  },
+  {
+    "name": "Calamine lotion",
+    "category": "Lotion",
+    "brand": "",
+    "status": "To verify",
+    "mrp": null,
+    "updated": null,
+    "sample": true
+  },
+  {
+    "name": "Clotrimazole cream 1%",
+    "category": "Cream",
+    "brand": "",
+    "status": "To verify",
+    "mrp": null,
+    "updated": null,
+    "sample": true
+  },
+  {
+    "name": "Vitamin C 500 mg",
+    "category": "Tablet",
+    "brand": "",
+    "status": "To verify",
+    "mrp": null,
+    "updated": null,
+    "sample": true
+  },
+  {
+    "name": "Antacid chewable tablets",
+    "category": "Tablet",
+    "brand": "",
+    "status": "To verify",
+    "mrp": null,
+    "updated": null,
+    "sample": true
+  }
+]
