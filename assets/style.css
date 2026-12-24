@@ -151,3 +151,5 @@ footer{background:#F1EDF8;color:var(--ink)}
 @media(max-width:700px){.live-clock{margin-top:13px;padding:8px 11px;font-size:11px}.clock-zone{font-size:9px}.admin-sheet-card{padding:16px}.sheet-button{width:100%}.hero-visual{min-height:260px}.foot-bottom{gap:12px}.footer-end{gap:8px}.filters{grid-template-columns:1fr!important}.filters label:first-child{grid-column:auto!important}.hero-copy h1{overflow-wrap:normal;word-break:normal}}
 @media(max-width:380px){.live-clock{gap:6px;font-size:10px;flex-wrap:wrap}.clock-zone{padding-left:5px}.hero-copy{padding:23px 18px}.top{gap:5px}.footer-end{flex-direction:column;align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.clock-indicator{animation:none}.live-clock,.live-clock:hover{transform:none;transition:none}}
+
+.site-updated{font-size:11px;color:#6a6374;white-space:nowrap;font-variant-numeric:tabular-nums}@media(max-width:600px){.site-updated{white-space:normal}}

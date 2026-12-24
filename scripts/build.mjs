@@ -1,1 +1,2 @@
-import {mkdir,cp,rm} from "node:fs/promises";await rm("public",{recursive:true,force:true});await mkdir("public",{recursive:true});for(const p of ["index.html","admin.html","pharmacist.html","licenses.html","stock.html","contact.html","privacy.html","stock.json","assets"])await cp(p,"public/"+p,{recursive:true});
+import {mkdir,cp,rm,writeFile} from "node:fs/promises";await rm("public",{recursive:true,force:true});await mkdir("public",{recursive:true});for(const p of ["index.html","admin.html","pharmacist.html","licenses.html","stock.html","contact.html","privacy.html","stock.json","assets"])await cp(p,"public/"+p,{recursive:true});
+await writeFile('public/assets/site-meta.json',JSON.stringify({updated:new Date().toISOString()}));
