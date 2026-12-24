@@ -14,3 +14,6 @@ Only verified pharmacist name, qualification and registration number can be edit
 3. In the exact production Worker Settings > Variables and Secrets (not Build variables) set OWNER_PIN (unique random six digits) and SESSION_SECRET (random 32+ characters) as encrypted secrets, never in GitHub.
 4. On staging test PIN throttling, unauthorized rejection, successful login/publish/logout, and public fallback. A six-digit PIN is low entropy; use an additional verified-owner Cloudflare Access policy for production if feasible.
 5. Deployment now requires both runtime secrets: missing secrets should fail the deploy. Check /api/owner/health after successful deploy; it reports only safe booleans and the public hostname. Do not claim live login until ready is true and PIN login is tested.
+
+## Redeploy after adding production secrets
+When both `OWNER_PIN` and `SESSION_SECRET` have been saved as **Runtime** encrypted secrets on the `kasaudhan-medical-store` production Worker, trigger a fresh Cloudflare Workers Builds deployment from the connected `main` branch. Keep secret values out of this repository. Verify `/api/owner/health` on the deployed hostname; `ready: true` confirms configuration but not successful PIN authentication. Never use `SESSION_PIN` in place of `SESSION_SECRET`.
