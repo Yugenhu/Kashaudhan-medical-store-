@@ -1,5 +1,5 @@
 {
-  "name": "kashaudhan-medical-store",
+  "name": "kasaudhan-medical-store",
   "main": "worker.mjs",
   "compatibility_date": "2026-12-24",
   "assets": {
@@ -24,5 +24,11 @@
         "PharmacistStore"
       ]
     }
-  ]
+  ],
+  "secrets": {
+    "required": [
+      "OWNER_PIN",
+      "SESSION_SECRET"
+    ]
+  }
 }
