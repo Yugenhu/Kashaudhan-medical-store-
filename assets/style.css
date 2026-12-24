@@ -153,3 +153,5 @@ footer{background:#F1EDF8;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.clock-indicator{animation:none}.live-clock,.live-clock:hover{transform:none;transition:none}}
 
 .site-updated{font-size:11px;color:#6a6374;white-space:nowrap;font-variant-numeric:tabular-nums}@media(max-width:600px){.site-updated{white-space:normal}}
+
+.details-updated{font-size:11px;color:#615674;font-variant-numeric:tabular-nums;line-height:1.5}.config-check-button{margin-top:12px;background:transparent;border:1px solid #d8cfeb;color:#584d76;font-size:12px;padding:9px 14px;min-height:40px}.config-check-button:hover{background:#f2eefa;color:#473c65;border-color:#bcb0d4;box-shadow:none}.config-check-result{font-size:13px;line-height:1.55;margin-top:10px;color:#4e4566;overflow-wrap:anywhere}

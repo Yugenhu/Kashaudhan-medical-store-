@@ -48,6 +48,13 @@ card.append(h,meta,badge,a);grid.append(card)}}
 }catch{status.textContent='Inventory unavailable. Contact the store to confirm medicine availability.';if(updated)updated.textContent='Last stock update: Unavailable'}}
 if($('#stock-grid')){const cfg=document.createElement('script');cfg.src='assets/config.js';cfg.onload=loadStock;cfg.onerror=loadStock;document.head.append(cfg)}
 
-const updateFooter=document.querySelector('.footer-end');
-if(updateFooter){const meta=document.createElement('span');meta.className='site-updated';meta.textContent='Site update: —';updateFooter.prepend(meta);
-fetch('assets/site-meta.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(x=>{const d=new Date(x.updated);if(!Number.isNaN(d.getTime())){meta.textContent='Site updated · '+new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true}).format(d)+' IST'}}).catch(()=>{meta.textContent='Site updated · Check deployment'})}
+const detailFooter=document.querySelector('.footer-end');
+if(detailFooter){
+fetch('/api/pharmacist',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
+const date=data?.profile?.updated;if(!date)return;
+const d=new Date(date);if(Number.isNaN(d.getTime()))return;
+const stamp=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true}).format(d);
+const el=document.createElement('span');el.className='details-updated';el.textContent='Pharmacist details last updated · '+stamp+' IST';
+detailFooter.prepend(el);
+}).catch(()=>{/* No verified update timestamp: keep footer clean. */});
+}
